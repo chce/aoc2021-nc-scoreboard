@@ -1,9 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300');
+
 body {
-  background: #0f0f23; /*337 x 5*/
+  background: #002624; /*Darkened NC-green*/
   color: #cccccc;
   font-family: "Source Code Pro", monospace;
+  font-weight: 300;
   font-size: 14pt;
-  min-width: 60em;
+  padding: 10px 16px;
 }
 img { border:0; }
 a { outline:0; }
@@ -25,7 +28,28 @@ a {
   cursor: pointer;
   font-size: 1.1rem;
 }
-a:hover, a:focus {
+@media (hover: hover) {
+  a.leaderboard-daylinks-selected:hover {
+      color: #99ff99;
+  }
+}
+select {
+  box-sizing: border-box;
+  padding: 5px 5px;
+  margin: 16px 0px;
+  background-color: #002624;
+  color: #DDD;
+  border: 1px solid #090;
+  box-shadow: 0px 0px 6px #090;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+  
+  option {
+    font-weight: bold;
+  }
+}
+ a:not(.leaderboard-daylinks-selected):hover, a:focus {
   color: #99ff99;
 }
 .link-like-button:hover, .link-like-button:focus {
@@ -141,13 +165,17 @@ header {
   cursor: default;
   z-index: 100;
   margin-bottom: 2em;
+  text-align: center;
 }
 header h1 {
   display: inline-block;
+  text-align: right;
   margin: 0;
-  padding-right: 1em;
 }
-header h1 a, header h1 span {
+header h1 span {
+  font-size: 1.2em;
+}
+header h1 a {
   display: inline-block;
   text-decoration: none;
   color: #00cc00;
@@ -479,8 +507,12 @@ form#settings input[type="checkbox"] ~ span {
 .privboard-name {
   vertical-align: text-bottom;
 }
-.privboard-days > span    { display: inline-block; color: #333333; }
-.privboard-days > a       { display: inline-block; }
+.privboard-days > span, .privboard-days > a { 
+  display: inline-block; 
+  padding-right: 10px;
+  line-height: 1em;
+}
+.privboard-days > span    { color: #333333; }
 .privboard-star-locked    { visibility: hidden; }
 .privboard-star-unlocked  { color: #333333; }
 .privboard-star-firstonly { color: #9999cc; }
@@ -512,7 +544,7 @@ form#settings input[type="checkbox"] ~ span {
   top: 3px;
   bottom: 0px;
   border: 1px solid #333340;
-  background: #10101a;
+  background: #123836;
 }
 a.bold {
   font-weight: bold;
